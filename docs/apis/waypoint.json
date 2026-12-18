@@ -347,6 +347,26 @@
               }
             }
           },
+          "404": {
+            "description": "The audience does not exist, nothing is exported.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Oops! Can't complete the request now."
           }
@@ -512,7 +532,7 @@
           "Checkin"
         ],
         "summary": "Returns information about dashboard check-ins, ordered by id.",
-        "description": "\r\nThe schedule's daysOfTheWeek is an array of integers between 0 (Sunday) and 6 (Saturday).\r\n\r\nThe schedule's startDate and endDate are local wall-clock times, not UTC. They have no offset and are\r\n                to be interpreted in the schedule's timezone.",
+        "description": "\nThe schedule's daysOfTheWeek is an array of integers between 0 (Sunday) and 6 (Saturday).\n\nThe schedule's startDate and endDate are local wall-clock times, not UTC. They have no offset and are\n                to be interpreted in the schedule's timezone.",
         "responses": {
           "200": {
             "description": "Successful operation.",
@@ -857,7 +877,7 @@
           "Export"
         ],
         "summary": "Exports dashboard check-in (attendance) records, paginated at 1000 records per page, ordered by check-in date.",
-        "description": "\r\nIncludes check-in types 22 (Attendance_Dismiss), 23 (Attendance_Onsite) and 24 (Attendance_Online).\r\n\r\nWhen \"next\" link is present there are more records; request that link to get the next page.",
+        "description": "\nIncludes check-in types 22 (Attendance_Dismiss), 23 (Attendance_Onsite) and 24 (Attendance_Online).\n\nWhen \"next\" link is present there are more records; request that link to get the next page.",
         "parameters": [
           {
             "name": "startDate",
@@ -1780,7 +1800,7 @@
           {
             "name": "adtype",
             "in": "path",
-            "description": "Message type. Values: news, personal, all",
+            "description": "Message type. Values: news, personal, daily, all",
             "required": true,
             "schema": {
               "type": "string"
@@ -2094,7 +2114,7 @@
           "Person"
         ],
         "summary": "Gets a members available checkins.",
-        "description": "Each checkin returns three answer values: `Onsite` (Button1Value), `Online` (Button2Value)\r\nand `Dismiss` (Button3Value). Send the chosen value to SaveCheckin.\r\nText is localized using the Accept-Language header.<p>The API returns data using the <a href=\"https://jsonapi.org/\">JSON API Specification</a>, which differs slightly from the provided example.</p><p>This endpoint respects the <code>Accept-Language</code> header as described <a href=\"https://thestudioc.github.io/docs/apis/waypoint/accept-language\">here</a>.</p>",
+        "description": "Each checkin returns three answer values: `Onsite` (Button1Value), `Online` (Button2Value)\nand `Dismiss` (Button3Value). Send the chosen value to SaveCheckin.\nText is localized using the Accept-Language header.<p>The API returns data using the <a href=\"https://jsonapi.org/\">JSON API Specification</a>, which differs slightly from the provided example.</p><p>This endpoint respects the <code>Accept-Language</code> header as described <a href=\"https://thestudioc.github.io/docs/apis/waypoint/accept-language\">here</a>.</p>",
         "parameters": [
           {
             "name": "sourceId",
@@ -2191,7 +2211,7 @@
           "Person"
         ],
         "summary": "Saves a members checkin answer.",
-        "description": "Send as form data. Call once per answer; repeated calls record repeated answers.\r\n<list type=\"bullet\"><item>`Onsite`: member attended in person. Records attendance.</item><item>`Online`: member attended remotely. Records attendance.</item><item>`Dismiss`: member closed the prompt. Records a dismissal only, not attendance.</item></list>\r\nValues are case-insensitive. Any other value returns 200 and records nothing.",
+        "description": "Send as form data. Call once per answer; repeated calls record repeated answers.\n<list type=\"bullet\"><item>`Onsite`: member attended in person. Records attendance.</item><item>`Online`: member attended remotely. Records attendance.</item><item>`Dismiss`: member closed the prompt. Records a dismissal only, not attendance.</item></list>\nValues are case-insensitive. Any other value returns 200 and records nothing.",
         "parameters": [
           {
             "name": "sourceId",
@@ -2641,7 +2661,7 @@
           "Poll"
         ],
         "summary": "Submits a poll result",
-        "description": "Must include either 'pollresults' or 'fieldItems' array in the request body. FieldItems with fieldItemId included is preferred, \r\nand if fieldItems is included, pollresults will be ignored. If multiple languages are supported, must supply fieldItems.\r\nFieldItems can be obtained through '/api_ext/v1/Poll/Results' or '/api_ext/v1/Person/{sourceId}/Messages/{adtype}' endpoints.",
+        "description": "Must include either 'pollresults' or 'fieldItems' array in the request body. FieldItems with fieldItemId included is preferred, \nand if fieldItems is included, pollresults will be ignored. If multiple languages are supported, must supply fieldItems.\nFieldItems can be obtained through '/api_ext/v1/Poll/Results' or '/api_ext/v1/Person/{sourceId}/Messages/{adtype}' endpoints.",
         "requestBody": {
           "description": "PollRequest submission",
           "content": {
@@ -2908,7 +2928,7 @@
           "Poll"
         ],
         "summary": "Gets an HTML version of a poll for given member Id with multi-lingual support.",
-        "description": "\r\nReturns a default object with an id of 0 if Poll Id was not found.<p>This endpoint respects the <code>Accept-Language</code> header as described <a href=\"https://thestudioc.github.io/docs/apis/waypoint/accept-language\">here</a>.</p>",
+        "description": "\nReturns a default object with an id of 0 if Poll Id was not found.<p>This endpoint respects the <code>Accept-Language</code> header as described <a href=\"https://thestudioc.github.io/docs/apis/waypoint/accept-language\">here</a>.</p>",
         "parameters": [
           {
             "name": "pollId",
@@ -2995,7 +3015,7 @@
           "Poll"
         ],
         "summary": "Gets the results of a poll with multi-lingual support.",
-        "description": "\r\nReturns a default object with an id of 0 if Poll Id was not found.<p>This endpoint respects the <code>Accept-Language</code> header as described <a href=\"https://thestudioc.github.io/docs/apis/waypoint/accept-language\">here</a>.</p>",
+        "description": "\nReturns a default object with an id of 0 if Poll Id was not found.<p>This endpoint respects the <code>Accept-Language</code> header as described <a href=\"https://thestudioc.github.io/docs/apis/waypoint/accept-language\">here</a>.</p>",
         "parameters": [
           {
             "name": "pollId",
@@ -3483,7 +3503,7 @@
         },
         "security": [
           {
-            " Bearer Tracking Token": [ ]
+            "Bearer Tracking Token": [ ]
           }
         ]
       }
@@ -3577,7 +3597,7 @@
         },
         "security": [
           {
-            " Bearer Tracking Token": [ ]
+            "Bearer Tracking Token": [ ]
           }
         ]
       }
@@ -3671,7 +3691,7 @@
         },
         "security": [
           {
-            " Bearer Tracking Token": [ ]
+            "Bearer Tracking Token": [ ]
           }
         ]
       }
@@ -3758,7 +3778,7 @@
         },
         "security": [
           {
-            " Bearer Tracking Token": [ ]
+            "Bearer Tracking Token": [ ]
           }
         ]
       }
@@ -3786,6 +3806,25 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BadgeContainerTypographyStyles": {
+        "type": "object",
+        "properties": {
+          "callToActionTextColor": {
+            "type": "string",
+            "description": "\"Click to explore\" badge container text"
+          },
+          "showBadgeNames": {
+            "type": "boolean"
+          },
+          "badgeNameTextColor": {
+            "type": "string"
+          },
+          "milestoneNameTextColor": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -3915,40 +3954,34 @@
         "type": "object",
         "properties": {
           "borderColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "borderWidth": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "size": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
+          },
+          "iconSize": {
+            "type": "string"
           },
           "completeColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "notCompleteColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "popoverBGColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "popoverBodyColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "popoverHeadlineColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "popoverCTAColor": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "useModal": {
             "type": "boolean"
@@ -4424,11 +4457,26 @@
           "isDefaultCulture": {
             "type": "boolean"
           },
+          "headerNameTypography": {
+            "$ref": "#/components/schemas/TypographyStyles"
+          },
           "greetingTextTypography": {
             "$ref": "#/components/schemas/TypographyStyles"
           },
           "sectionTitlesTypography": {
             "$ref": "#/components/schemas/TypographyStyles"
+          },
+          "subHeadlinesTypography": {
+            "$ref": "#/components/schemas/TypographyStyles"
+          },
+          "myInfoTitlesTypography": {
+            "$ref": "#/components/schemas/MyInfoTypographyStyles"
+          },
+          "myInfoLabelsTypography": {
+            "$ref": "#/components/schemas/MyInfoTypographyStyles"
+          },
+          "myInfoDetailsTypography": {
+            "$ref": "#/components/schemas/MyInfoTypographyStyles"
           },
           "messageTitlesTypography": {
             "$ref": "#/components/schemas/TypographyStyles"
@@ -4453,6 +4501,12 @@
           },
           "milestoneStyles": {
             "$ref": "#/components/schemas/BadgeStyles"
+          },
+          "badgeContainerStyles": {
+            "$ref": "#/components/schemas/ButtonStyles"
+          },
+          "badgeContainerTypographyStyles": {
+            "$ref": "#/components/schemas/BadgeContainerTypographyStyles"
           },
           "headerImageStyles": {
             "$ref": "#/components/schemas/HeaderImageStyles"
@@ -4503,6 +4557,9 @@
           },
           "givingUpload": {
             "$ref": "#/components/schemas/UploadInformation"
+          },
+          "hideCampus": {
+            "type": "boolean"
           },
           "hideMyConnectionsCard": {
             "type": "boolean"
@@ -4915,6 +4972,24 @@
         },
         "additionalProperties": false
       },
+      "MyInfoTypographyStyles": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "fontFamily": {
+            "type": "string"
+          },
+          "fontSize": {
+            "type": "string"
+          },
+          "letterSpacing": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "PersonCheckinResponse": {
         "type": "object",
         "properties": {
@@ -4969,7 +5044,7 @@
           },
           "button3Value": {
             "type": "string",
-            "description": "Value to send as `result` when the member dismisses the prompt. Always `Dismiss`.\r\nThere is no label; clients render their own close control.",
+            "description": "Value to send as `result` when the member dismisses the prompt. Always `Dismiss`.\nThere is no label; clients render their own close control.",
             "nullable": true
           },
           "serviceTypes": {
@@ -5514,7 +5589,7 @@
       }
     },
     "securitySchemes": {
-      " Bearer Tracking Token": {
+      "Bearer Tracking Token": {
         "type": "http",
         "description": "Obtained from using Basic Authentication on endpoint: /api_ext/v1/Person/get-tracking-token",
         "scheme": "bearer",
